@@ -85,3 +85,103 @@ img {
     max-width: 1200px;
     margin: 0 auto;
 }
+
+/* MENÚ: el botón solo aparece en celulares */
+header .nav__menu {
+    margin-left: auto;
+}
+header .nav__cart {
+    flex-shrink: 0;
+    width: 33px;
+    margin-left: var(--spacing-20);
+}
+.nav__toggle {
+    display: none;
+}
+
+/* PANTALLAS MEDIANAS */
+@media (max-width: 1240px) {
+    main.container,
+    .main-container > .container,
+    .footer .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 768px) {
+    /* Al achicar las variables se ajustan todas las páginas a la vez */
+    :root {
+        --font-display: 2.8em;
+        --font-jumbo: 2.6em;
+        --font-xlarge: 2.2em;
+        --font-large: 1.8em;
+        --font-medium: 1.6em;
+        --spacing-128: 6.4rem;
+        --spacing-68: 4rem;
+        --spacing-36: 2.4rem;
+    }
+
+    p {
+        font-size: 1.6em;
+    }
+
+    header {
+        padding: var(--spacing-16) var(--spacing-20);
+    }
+    header .nav {
+        flex-wrap: wrap;
+    }
+    header .nav__logo {
+        flex: 1 1 0; /* Se achica antes de empujar el menú a otro renglón */
+        max-width: 190px;
+        margin-right: auto;
+    }
+    header .nav__cart {
+        box-sizing: content-box;
+        width: 28px;
+        margin: 0;
+        padding: var(--spacing-8);
+    }
+    .nav__toggle {
+        display: flex;
+        padding: var(--spacing-8);
+        border: none;
+        background-color: transparent;
+        color: var(--light-font-solid);
+        cursor: pointer;
+    }
+
+    header .nav__menu {
+        display: none;
+        order: 1;
+        flex-basis: 100%;
+        margin-top: var(--spacing-12);
+    }
+    header .nav__menu.is-open {
+        display: block;
+    }
+    header .nav__link {
+        display: block;
+        padding: var(--spacing-12) var(--spacing-8);
+    }
+    header .nav__link iconify-icon {
+        display: none;
+    }
+
+    /* Sin mouse no hay "hover": las categorías quedan a la vista dentro del menú */
+    header .submenu {
+        display: block;
+        position: static;
+        width: auto;
+        padding-left: var(--spacing-16);
+    }
+    header .submenu__link {
+        padding: var(--spacing-12) var(--spacing-8);
+    }
+
+    .footer .nav__logo {
+        max-width: 90px;
+    }
+}

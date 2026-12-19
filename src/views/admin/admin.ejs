@@ -17,22 +17,26 @@
                 </div>
             </div>
             <div class="grid-container">
-                <p class="grid__title-1">ID</p>
-                <p class="grid__title-2">Código</p>
-                <p class="grid__title-3">Nombre del Producto</p>
-                <p class="grid__title-4">Licencia</p>
-                <p class="grid__title-5"></p>
+                <div class="grid__row grid__row--titles">
+                    <p class="grid__title-1">ID</p>
+                    <p class="grid__title-2">Código</p>
+                    <p class="grid__title-3">Nombre del Producto</p>
+                    <p class="grid__title-4">Licencia</p>
+                    <p class="grid__title-5"></p>
+                </div>
 
                 <% products.forEach((product) => { %>
-                <p class="grid__item-text"><%= product.id %></p>
-                <p class="grid__item-text"><%= product.sku %></p>
-                <p class="grid__item-text"><%= product.name %></p>
-                <p class="grid__item-text"><%= product.license %></p>
-                <div class="grid__item-buttons">
-                    <a href="/admin/edit/<%= product.id %>" class="item__edit" aria-label="Editar <%= product.name %>"><iconify-icon icon="material-symbols:edit"></iconify-icon></a>
-                    <form action="/admin/delete/<%= product.id %>?_method=DELETE" method="post" data-confirm="¿Eliminar <%= product.name %>? No se puede deshacer.">
-                        <button class="item__delete" aria-label="Eliminar <%= product.name %>"><iconify-icon icon="material-symbols:delete"></iconify-icon></button>
-                    </form>
+                <div class="grid__row">
+                    <p class="grid__item-text grid__item-text--id"><%= product.id %></p>
+                    <p class="grid__item-text grid__item-text--sku"><%= product.sku %></p>
+                    <p class="grid__item-text grid__item-text--name"><%= product.name %></p>
+                    <p class="grid__item-text grid__item-text--license"><%= product.license %></p>
+                    <div class="grid__item-buttons">
+                        <a href="/admin/edit/<%= product.id %>" class="item__edit" aria-label="Editar <%= product.name %>"><iconify-icon icon="material-symbols:edit"></iconify-icon></a>
+                        <form action="/admin/delete/<%= product.id %>?_method=DELETE" method="post" data-confirm="¿Eliminar <%= product.name %>? No se puede deshacer.">
+                            <button class="item__delete" aria-label="Eliminar <%= product.name %>"><iconify-icon icon="material-symbols:delete"></iconify-icon></button>
+                        </form>
+                    </div>
                 </div>
                 <% }) %>
             </div>

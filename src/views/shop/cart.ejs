@@ -55,15 +55,19 @@
             <form action="/shop/cart" method="post">
                 <input type="hidden" name="total" value="<%= cart.total %>">
                 <div class="cart__resume">
-                    <div class="resume__titles">
-                        <p class="resume__title">Cantidad de Elementos</p>
-                        <p class="resume__title">Subtotal</p>
-                        <p class="resume__title">Envío</p>
-                    </div>
-                    <div class="resume__texts">
-                        <p class="resume__text"><%= cart.count %></p>
-                        <p class="resume__text">$ <%= formatPrice(cart.total) %></p>
-                        <p class="resume__text">$ 0,00</p>
+                    <div class="resume__rows">
+                        <div class="resume__row">
+                            <p class="resume__title">Cantidad de Elementos</p>
+                            <p class="resume__text"><%= cart.count %></p>
+                        </div>
+                        <div class="resume__row">
+                            <p class="resume__title">Subtotal</p>
+                            <p class="resume__text">$ <%= formatPrice(cart.total) %></p>
+                        </div>
+                        <div class="resume__row">
+                            <p class="resume__title">Envío</p>
+                            <p class="resume__text">$ 0,00</p>
+                        </div>
                     </div>
                     <span class="resume__line"></span>
                     <div class="resume__total">

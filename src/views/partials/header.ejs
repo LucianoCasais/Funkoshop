@@ -5,7 +5,7 @@
                 <img src="/img/branding/logo_light_horizontal.svg" class="nav__logo-img" alt="Isologotipo de la Marca Funkoshop">
             </a>
         </picture>
-        <ul class="nav__menu">
+        <ul class="nav__menu" id="menu">
             <li class="nav__item with-submenu">
                 <a href="/shop" class="nav__link with-icon">SHOP<iconify-icon icon="tabler:chevron-down"></iconify-icon></a>
                 <ul class="submenu">
@@ -37,11 +37,10 @@
                 <a href="/admin/login" class="nav__link">LOGIN</a>
             </li>
             <% } %>
-            <li class="nav__item">
-                <a href="/shop/cart" class="nav__cart">
-                    <img src="/img/icons/cart-icon.svg" class="nav__icon" alt="Ícono de carrito">
-                </a>
-            </li>
         </ul>
+        <a href="/shop/cart" class="nav__cart">
+            <img src="/img/icons/cart-icon.svg" class="nav__icon" alt="Ícono de carrito">
+        </a>
+        <%- include('menuButton') %>
     </nav>
 </header>

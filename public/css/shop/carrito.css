@@ -64,6 +64,9 @@
 .item__price {
     font-size: var(--font-xsmall);
 }
+.item__price, .item__total {
+    white-space: nowrap;
+}
 
 .item__quantity {
     display: flex;
@@ -130,24 +133,26 @@
     width: 500px;
 }
 
-.resume__titles {
-    grid-column: 1/2;
+.resume__rows {
+    grid-column: 1/3;
     grid-row: 1/2;
+}
+.resume__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-12);
 }
 .resume__title {
     margin-bottom: var(--spacing-12);
     font-weight: 700;
     font-size: var(--font-small);
 }
-.resume__texts {
-    grid-column: 2/3;
-    grid-row: 1/2;
-}
 .resume__text {
     margin-bottom: var(--spacing-12);
     font-weight: 700;
     font-size: var(--font-small);
     text-align: end;
+    white-space: nowrap;
 }
 .resume__line {
     grid-column: 1/3;
@@ -207,4 +212,71 @@
     font-weight: 700;
     background-color: var(--primary-solid);
     color: var(--light-font-solid);
+}
+
+/* CELULARES */
+@media (max-width: 768px) {
+    .cart__content {
+        margin-top: var(--spacing-36);
+    }
+    .cart__items {
+        gap: var(--spacing-16);
+        padding: var(--spacing-36) 0;
+    }
+    .cart__items--titles {
+        display: none;
+    }
+
+    /* Arriba el producto y el botón de quitar; abajo la cantidad y el total */
+    .cart__item {
+        grid-template-columns: auto 1fr auto;
+        gap: var(--spacing-12);
+    }
+    .item__delete {
+        padding: var(--spacing-8);
+        font-size: 2.6em;
+    }
+    .cart__item .item {
+        grid-area: 1 / 1 / 2 / 3;
+    }
+    .cart__item .item__quantity {
+        grid-area: 2 / 1;
+    }
+    .cart__item .item__total {
+        grid-area: 2 / 2 / 3 / 4;
+        justify-self: end;
+        font-weight: 700;
+    }
+    .item__img {
+        width: 60px;
+        flex-shrink: 0;
+    }
+    .item__name {
+        font-size: 1.4em;
+        overflow-wrap: anywhere;
+    }
+    .item__license {
+        margin-bottom: var(--spacing-8);
+    }
+
+    .item__input {
+        width: 60px;
+        height: 44px;
+    }
+    .item__quantity-btn {
+        flex-direction: row-reverse;
+        gap: var(--spacing-8);
+    }
+    .item__quantity--more, .item__quantity--less {
+        width: 44px;
+        height: 44px;
+        font-size: 2em;
+    }
+
+    .resume__container {
+        align-items: stretch;
+    }
+    .cart__resume {
+        width: 100%;
+    }
 }

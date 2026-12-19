@@ -6,6 +6,7 @@
     <main class="main container">
         <section class="main__content">
             <aside class="aside">
+                <button type="button" class="filters__toggle" data-toggle aria-controls="filters" aria-expanded="false">FILTRAR Y ORDENAR</button>
                 <form class="form" id="filters" action="/shop">
                     <% if (query.categoria) { %><input type="hidden" name="categoria" value="<%= query.categoria %>"><% } %>
                     <% if (query.licencia) { %><input type="hidden" name="licencia" value="<%= query.licencia %>"><% } %>

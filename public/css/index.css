@@ -185,3 +185,21 @@
     color: var(--secondary-solid);
     font-weight: 700;
 }
+
+/* CELULARES */
+@media (max-width: 768px) {
+    .hero {
+        padding: var(--spacing-68) var(--spacing-20);
+        background-attachment: scroll; /* En iPhone "fixed" agranda la imagen */
+    }
+    .collection {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-24);
+        padding-top: var(--spacing-36);
+    }
+    .collection .collection__cover {
+        order: -1;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+}

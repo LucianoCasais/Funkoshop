@@ -1,0 +1,26 @@
+<footer class="footer">
+    <nav class="nav container">
+        <ul class="nav__items">
+            <li class="nav__item">
+                <a href="/shop" class="nav__link">SHOP</a>
+            </li>
+            <% if (!user) { %>
+            <li class="nav__item">
+                <a href="/admin/register" class="nav__link">REGISTRARSE</a>
+            </li>
+            <li class="nav__item">
+                <a href="/admin/login" class="nav__link">INGRESAR</a>
+            </li>
+            <% } %>
+            <li class="nav__item">
+                <a href="/contact" class="nav__link">CONTACTO</a>
+            </li>
+        </ul>
+        <picture class="nav__logo">
+            <a href="/">
+                <img src="/img/branding/isotype.svg" class="nav__logo-img" alt="Isotipo de la marca Funkoshop">
+            </a>
+        </picture>
+    </nav>
+    <p class="footer__copyright container">All rights reserved <%= new Date().getFullYear() %> - Funkoshop &copy;</p>
+</footer>

@@ -1,0 +1,118 @@
+/* HEADER USERS */
+header {
+    background-color: var(--dark-bg-solid);
+    font-family: var(--font-raleway);
+    color: var(--light-font-solid);
+    padding: var(--spacing-36);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav__logo {
+    max-width: 300px;
+}
+
+.nav__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-20);
+}
+
+.nav__link {
+    font-size: var(--font-medium);
+    padding: var(--spacing-8) var(--spacing-16);
+    display: inline-block;
+    transition: background .3s ease-in-out;
+    position: relative;
+}
+.nav__link:hover {
+    background-color: var(--primary-900);
+}
+
+.with-submenu:hover .submenu {
+    display: block;
+}
+.with-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-8);
+}
+.submenu {
+    width: 300px;
+    display: none;
+    position: absolute;
+    background-color: var(--dark-bg-solid);
+    z-index: 5;
+}
+.submenu__link {
+    display: block; /* para poder darle estilos a los items ya que son en linea */
+    padding: var(--spacing-8) var(--spacing-16);
+    font-size: var(--font-medium);
+    transition: background .3s ease-in-out;
+}
+.submenu__link:hover {
+    background-color: var(--primary-900);
+}
+
+.nav__cart:hover {
+    filter: brightness(0) saturate(100%) invert(36%) sepia(47%) saturate(4993%) hue-rotate(343deg) brightness(111%) contrast(104%);
+}
+
+/* FOOTER USERS*/
+footer {
+    background-color: var(--dark-bg-solid);
+    font-family: var(--font-raleway);
+    color: var(--light-font-solid);
+    padding: var(--spacing-128) 0 var(--spacing-16);
+}
+
+.footer__copyright {
+    text-align: center;
+    margin-top: var(--spacing-36);
+}
+
+/* ANIMATIONS */
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* PRECIO SIN DESCUENTO */
+.old-price {
+    font-size: .8em;
+    opacity: .6;
+}
+
+/* PÁGINAS CON UN MENSAJE (error, en construcción, pedido confirmado) */
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-24);
+    padding: var(--spacing-128) var(--spacing-16);
+    text-align: center;
+}
+.message__title {
+    font-family: var(--font-raleway);
+    font-size: var(--font-display);
+}
+.message__link {
+    padding: var(--spacing-16) var(--spacing-36);
+    border-radius: 50px;
+    font-size: var(--font-medium);
+    font-weight: 500;
+    background-color: var(--dark-bg-solid);
+    color: var(--light-font-solid);
+}
+.message__link:hover {
+    background-color: var(--primary-900);
+}

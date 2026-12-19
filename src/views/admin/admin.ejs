@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Admin', styles: ['styles/stylesAdmin', 'admin/admin'] }) %>
+<body>
+    <%- include('../partials/headerAdmin') %>
+    <main class="container">
+        <form class="search" action="/admin">
+            <button class="search__button" aria-label="Buscar"><iconify-icon icon="material-symbols:search"></iconify-icon></button>
+            <input class="search__input" type="search" name="buscar" value="<%= search %>" placeholder="código, nombre, categoría o licencia" aria-label="Buscar productos">
+        </form>
+        <div class="list">
+            <div class="list__header">
+                <h2 class="list__title">LISTADO DE PRODUCTOS</h2>
+                <div class="list__add">
+                    <p class="add__text">AGREGAR</p>
+                    <a href="/admin/create" class="add__button" aria-label="Agregar producto">+</a>
+                </div>
+            </div>
+            <div class="grid-container">
+                <p class="grid__title-1">ID</p>
+                <p class="grid__title-2">Código</p>
+                <p class="grid__title-3">Nombre del Producto</p>
+                <p class="grid__title-4">Licencia</p>
+                <p class="grid__title-5"></p>
+
+                <% products.forEach((product) => { %>
+                <p class="grid__item-text"><%= product.id %></p>
+                <p class="grid__item-text"><%= product.sku %></p>
+                <p class="grid__item-text"><%= product.name %></p>
+                <p class="grid__item-text"><%= product.license %></p>
+                <div class="grid__item-buttons">
+                    <a href="/admin/edit/<%= product.id %>" class="item__edit" aria-label="Editar <%= product.name %>"><iconify-icon icon="material-symbols:edit"></iconify-icon></a>
+                    <form action="/admin/delete/<%= product.id %>?_method=DELETE" method="post" data-confirm="¿Eliminar <%= product.name %>? No se puede deshacer.">
+                        <button class="item__delete" aria-label="Eliminar <%= product.name %>"><iconify-icon icon="material-symbols:delete"></iconify-icon></button>
+                    </form>
+                </div>
+                <% }) %>
+            </div>
+            <% if (!products.length) { %>
+            <p class="list__empty">No hay productos para mostrar.</p>
+            <% } %>
+        </div>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

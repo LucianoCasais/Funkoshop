@@ -1,0 +1,47 @@
+<header>
+    <nav class="nav container">
+        <picture class="nav__logo">
+            <a href="/">
+                <img src="/img/branding/logo_light_horizontal.svg" class="nav__logo-img" alt="Isologotipo de la Marca Funkoshop">
+            </a>
+        </picture>
+        <ul class="nav__menu">
+            <li class="nav__item with-submenu">
+                <a href="/shop" class="nav__link with-icon">SHOP<iconify-icon icon="tabler:chevron-down"></iconify-icon></a>
+                <ul class="submenu">
+                    <li class="submenu__item">
+                        <a href="/shop?categoria=funkos" class="submenu__link">Funkos</a>
+                    </li>
+                    <li class="submenu__item">
+                        <a href="/shop?categoria=remeras" class="submenu__link">Remeras</a>
+                    </li>
+                    <li class="submenu__item">
+                        <a href="/shop?categoria=llaveros" class="submenu__link">Llaveros</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="nav__item">
+                <a href="/contact" class="nav__link">CONTACTO</a>
+            </li>
+            <% if (user) { %>
+            <% if (user.is_admin) { %>
+            <li class="nav__item">
+                <a href="/admin" class="nav__link">ADMIN</a>
+            </li>
+            <% } %>
+            <li class="nav__item">
+                <a href="/admin/logout" class="nav__link">SALIR</a>
+            </li>
+            <% } else { %>
+            <li class="nav__item">
+                <a href="/admin/login" class="nav__link">LOGIN</a>
+            </li>
+            <% } %>
+            <li class="nav__item">
+                <a href="/shop/cart" class="nav__cart">
+                    <img src="/img/icons/cart-icon.svg" class="nav__icon" alt="Ícono de carrito">
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Carrito', styles: ['styles/stylesUser', 'shop/carrito'] }) %>
+<body>
+    <%- include('../partials/header') %>
+    <main class="container">
+        <section class="cart__content">
+            <h2 class="cart__title">CARRITO DE COMPRAS</h2>
+            <% if (notice) { %>
+            <p class="cart__notice" role="alert"><%= notice %></p>
+            <% } %>
+            <% if (cart.lines.length) { %>
+            <div class="cart__items">
+                <div class="cart__items--titles">
+                    <span>detalle de productos</span>
+                    <span>cantidad</span>
+                    <span>total</span>
+                </div>
+                <% cart.lines.forEach(({ product, quantity, total }) => { %>
+                <article class="cart__item">
+                    <a class="item" href="/shop/item/<%= product.id %>">
+                        <img class="item__img" src="<%= product.image_front %>" alt="<%= product.name %>">
+                        <div class="item__content">
+                            <h4 class="item__name"><%= product.name %></h4>
+                            <p class="item__license"><%= product.license %></p>
+                            <p class="item__price">Precio: $ <%= formatPrice(product.final_price) %></p>
+                        </div>
+                    </a>
+                    <form class="item__quantity" action="/shop/cart/<%= product.id %>?_method=PUT" method="post" data-quantity data-autosubmit>
+                        <input class="item__input" type="text" inputmode="numeric" name="quantity" value="<%= quantity %>" data-min="1" data-max="<%= product.stock %>" aria-label="Cantidad de <%= product.name %>">
+                        <div class="item__quantity-btn">
+                            <button type="button" class="item__quantity--more" data-step="1" aria-label="Sumar uno">+</button>
+                            <button type="button" class="item__quantity--less" data-step="-1" aria-label="Restar uno">-</button>
+                        </div>
+                    </form>
+                    <p class="item__total">$ <%= formatPrice(total) %></p>
+                    <form action="/shop/cart/<%= product.id %>?_method=DELETE" method="post">
+                        <button class="item__delete" aria-label="Quitar <%= product.name %>"><iconify-icon icon="typcn:delete-outline"></iconify-icon></button>
+                    </form>
+                </article>
+                <% }) %>
+            </div>
+            <% } else { %>
+            <div class="cart__empty">
+                <p>Tu carrito está vacío.</p>
+                <a href="/shop">IR A LA TIENDA</a>
+            </div>
+            <% } %>
+        </section>
+        <% if (cart.lines.length) { %>
+        <div class="cart__resume-title">
+            <h2 class="cart__title">RESUMEN</h2>
+        </div>
+        <section class="resume__container">
+            <form action="/shop/cart" method="post">
+                <input type="hidden" name="total" value="<%= cart.total %>">
+                <div class="cart__resume">
+                    <div class="resume__titles">
+                        <p class="resume__title">Cantidad de Elementos</p>
+                        <p class="resume__title">Subtotal</p>
+                        <p class="resume__title">Envío</p>
+                    </div>
+                    <div class="resume__texts">
+                        <p class="resume__text"><%= cart.count %></p>
+                        <p class="resume__text">$ <%= formatPrice(cart.total) %></p>
+                        <p class="resume__text">$ 0,00</p>
+                    </div>
+                    <span class="resume__line"></span>
+                    <div class="resume__total">
+                        <p>TOTAL</p>
+                    </div>
+                    <div class="resume__price">
+                        <p>$ <%= formatPrice(cart.total) %></p>
+                    </div>
+                </div>
+                <button class="cart__pay">IR A PAGAR</button>
+            </form>
+        </section>
+        <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/js/quantity.js"></script>
+</body>
+</html>

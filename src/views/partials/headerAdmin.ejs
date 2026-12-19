@@ -1,0 +1,24 @@
+<header>
+    <nav class="nav container">
+        <picture class="nav__logo">
+            <a href="/">
+                <img src="/img/branding/logo_light_horizontal.svg" class="nav__logo-img" alt="Isologotipo de la Marca Funkoshop">
+            </a>
+        </picture>
+        <ul class="nav__menu">
+            <li class="nav__item">
+                <a href="/shop" class="nav__link">VER TIENDA</a>
+            </li>
+            <% if (user) { %>
+            <% if (user.is_admin) { %>
+            <li class="nav__item">
+                <a href="/admin" class="nav__link">ADMIN</a>
+            </li>
+            <% } %>
+            <li class="nav__item">
+                <a href="/admin/logout" class="nav__link">SALIR</a>
+            </li>
+            <% } %>
+        </ul>
+    </nav>
+</header>

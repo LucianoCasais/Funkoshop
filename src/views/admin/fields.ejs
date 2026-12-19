@@ -1,0 +1,68 @@
+<%- include('../partials/errors', { errors }) %>
+<div class="form__product-select">
+    <div class="form__select-category">
+        <label class="form__label" for="category">Categoría:</label>
+        <select class="form__select" name="category" id="category" required>
+            <option value="" disabled selected hidden>Seleccionar</option>
+            <% categories.forEach(({ id, name }) => { %>
+            <option value="<%= id %>" <%= id === values.category_id ? 'selected' : '' %>><%= name %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="form__select-license">
+        <label class="form__label" for="license">Licencia:</label>
+        <select class="form__select" name="license" id="license" required>
+            <option value="" disabled selected hidden>Seleccionar</option>
+            <% licenses.forEach(({ id, name }) => { %>
+            <option value="<%= id %>" <%= id === values.license_id ? 'selected' : '' %>><%= name %></option>
+            <% }) %>
+        </select>
+    </div>
+</div>
+<div class="form__product-name">
+    <label class="form__label" for="name">Nombre del Producto:</label>
+    <input class="form__input form__input-name" type="text" name="name" id="name" value="<%= values.name %>" placeholder="Kakashi Hatake Shippuden Saga" required>
+</div>
+<div class="form__product-description">
+    <textarea class="form__textarea" name="description" rows="7" placeholder="Descripción del producto" aria-label="Descripción del producto"><%= values.description %></textarea>
+</div>
+<div class="form__product-info">
+    <div class="product__sku">
+        <label class="form__label" for="sku">SKU:</label>
+        <input class="form__input sku__input" type="text" name="sku" id="sku" value="<%= values.sku %>" placeholder="SSK111AB001" required>
+    </div>
+    <div class="product__price">
+        <label class="form__label" for="price">Precio:</label>
+        <input class="form__input price__input" type="text" name="price" id="price" value="<%= values.price %>" placeholder="0.000,00" required>
+    </div>
+    <div class="product__stock">
+        <label class="form__label" for="stock">Stock:</label>
+        <input class="form__input stock__input" type="text" inputmode="numeric" name="stock" id="stock" value="<%= values.stock %>" placeholder="0" required>
+    </div>
+</div>
+<div class="form__promo">
+    <div class="promo__discount">
+        <label class="form__label" for="discount">Descuento (%):</label>
+        <input class="form__input discount__input" type="text" inputmode="numeric" name="discount" id="discount" value="<%= values.discount %>" placeholder="0">
+    </div>
+    <div class="promo__fee">
+        <label class="form__label" for="fees">Cuotas:</label>
+        <select class="form__select" name="fees" id="fees">
+            <% fees.forEach((number) => { %>
+            <option value="<%= number %>" <%= number === values.fees ? 'selected' : '' %>><%= number ? `${number} Cuotas sin interés` : 'Sin cuotas' %></option>
+            <% }) %>
+        </select>
+    </div>
+</div>
+<div class="form__promo">
+    <label class="form__label"><input type="checkbox" name="is_new" value="1" <%= values.is_new ? 'checked' : '' %>> Nuevo</label>
+    <label class="form__label"><input type="checkbox" name="is_special" value="1" <%= values.is_special ? 'checked' : '' %>> Edición especial</label>
+</div>
+<div class="form__image">
+    <label class="form__label" for="image_front">Imagen frente:</label>
+    <input class="form__input-files" type="file" name="image_front" id="image_front" accept="image/webp,image/png,image/jpeg" <%= product ? '' : 'required' %>>
+</div>
+<div class="form__image">
+    <label class="form__label" for="image_back">Imagen dorso:</label>
+    <input class="form__input-files" type="file" name="image_back" id="image_back" accept="image/webp,image/png,image/jpeg">
+</div>

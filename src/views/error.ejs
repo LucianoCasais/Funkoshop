@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('partials/head', { title, styles: ['styles/stylesUser'] }) %>
+<body>
+    <%- include('partials/header', { user: locals.user }) %>
+    <main class="message container">
+        <h2 class="message__title"><%= title %></h2>
+        <p><%= message %></p>
+        <a href="/" class="message__link">VOLVER AL INICIO</a>
+    </main>
+    <%- include('partials/footer', { user: locals.user }) %>
+</body>
+</html>

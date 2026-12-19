@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Shop', styles: ['styles/stylesUser', 'shop/shop'] }) %>
+<body>
+    <%- include('../partials/header') %>
+    <main class="main container">
+        <section class="main__content">
+            <aside class="aside">
+                <form class="form" id="filters" action="/shop">
+                    <% if (query.categoria) { %><input type="hidden" name="categoria" value="<%= query.categoria %>"><% } %>
+                    <% if (query.licencia) { %><input type="hidden" name="licencia" value="<%= query.licencia %>"><% } %>
+                    <div class="form__content">
+                        <div class="form__item">
+                            <label class="form__item--title" for="buscar">BUSCAR</label>
+                            <input class="form__input" type="text" name="buscar" id="buscar" value="<%= query.buscar %>" placeholder="item o categoría">
+                        </div>
+                        <div class="form__item">
+                            <label class="form__item--title" for="ordenar">ORDENAR POR</label>
+                            <select class="form__select" name="ordenar" id="ordenar">
+                                <option value="" hidden>Selecciona una opción</option>
+                                <% Object.entries({ mas: 'Mayor a menor', menos: 'Menor a mayor', reciente: 'Más reciente' }).forEach(([value, label]) => { %>
+                                <option value="<%= value %>" <%= query.ordenar === value ? 'selected' : '' %>><%= label %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="form__item">
+                            <span class="form__item--title">PRECIO</span>
+                            <div class="form__item--row">
+                                <label for="min">MIN</label>
+                                <input class="form__input form__input--num" type="text" inputmode="numeric" name="min" id="min" value="<%= query.min %>" placeholder="0">
+                                <span>-</span>
+                                <label for="max">MAX</label>
+                                <input class="form__input form__input--num" type="text" inputmode="numeric" name="max" id="max" value="<%= query.max %>" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="form__item">
+                            <span class="form__item--title">FILTRAR</span>
+                            <div class="checkbox__content">
+                                <% Object.entries({ nuevos: 'NUEVOS', ofertas: 'OFERTAS', especial: 'EDICIÓN ESPECIAL' }).forEach(([name, label]) => { %>
+                                <div class="checkbox__item">
+                                    <input class="checkbox__input" type="checkbox" name="<%= name %>" id="<%= name %>" value="1" <%= query[name] ? 'checked' : '' %>>
+                                    <label class="checkbox__label" for="<%= name %>"><%= label %></label>
+                                </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                        <button class="form__submit" type="submit">APLICAR</button>
+                        <% if (hasFilters) { %>
+                        <a class="form__clear" href="/shop">Limpiar filtros</a>
+                        <% } %>
+                    </div>
+                </form>
+            </aside>
+            <section class="shop">
+                <% if (products.length) { %>
+                <ul class="shop__items">
+                    <% products.forEach((product) => { %>
+                    <li class="shop__item">
+                        <%- include('../partials/card', { product, block: 'card-item' }) %>
+                    </li>
+                    <% }) %>
+                </ul>
+                <% } else { %>
+                <p class="shop__empty">No encontramos productos con esos filtros.</p>
+                <% } %>
+                <% if (pages > 1) { %>
+                <div class="pagination">
+                    <% if (page > 1) { %>
+                    <a class="pagination__link pagination__link--arrow" href="<%= pageUrl(page - 1) %>" aria-label="Página anterior"><iconify-icon icon="tabler:chevron-left"></iconify-icon></a>
+                    <% } %>
+                    <% for (let number = 1; number <= pages; number++) { %>
+                    <a class="pagination__link <%= number === page ? 'pagination__link--selected' : '' %>" href="<%= pageUrl(number) %>"><%= number %></a>
+                    <% } %>
+                    <% if (page < pages) { %>
+                    <a class="pagination__link pagination__link--arrow" href="<%= pageUrl(page + 1) %>" aria-label="Página siguiente"><iconify-icon icon="tabler:chevron-right"></iconify-icon></a>
+                    <% } %>
+                </div>
+                <% } %>
+            </section>
+        </section>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/js/filters.js"></script>
+</body>
+</html>

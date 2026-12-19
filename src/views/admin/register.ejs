@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Registrarse', styles: ['styles/stylesAdmin', 'admin/register'] }) %>
+<body>
+    <%- include('../partials/headerAdmin') %>
+    <main class="container">
+        <form class="form" action="/admin/register" method="post">
+            <h2 class="form__title">CREA TU CUENTA</h2>
+            <p class="form__text">Completa el formulario para ser parte del mundo de los Funkos</p>
+            <%- include('../partials/errors', { errors }) %>
+            <div class="form__content">
+                <div class="form__item">
+                    <label for="name" class="form__label">Nombre:</label>
+                    <input type="text" name="name" id="name" class="form__input" value="<%= values.name %>" autocomplete="given-name" required>
+                </div>
+                <div class="form__item">
+                    <label for="surname" class="form__label">Apellido:</label>
+                    <input type="text" name="surname" id="surname" class="form__input" value="<%= values.surname %>" autocomplete="family-name" required>
+                </div>
+                <div class="form__item">
+                    <label for="email" class="form__label">Email:</label>
+                    <input type="email" name="email" id="email" class="form__input" value="<%= values.email %>" autocomplete="email" required>
+                </div>
+                <div class="form__item">
+                    <label for="password1" class="form__label">Contraseña:</label>
+                    <input type="password" name="password1" id="password1" class="form__input" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="form__item">
+                    <label for="password2" class="form__label">Repita Contraseña:</label>
+                    <input type="password" name="password2" id="password2" class="form__input" minlength="8" autocomplete="new-password" required>
+                </div>
+            </div>
+            <div class="form__submit">
+                <input class="submit__input-submit" type="submit" value="Registrar">
+                <input class="submit__input-checkbox" type="checkbox" name="terms" id="terms" value="terms" required>
+                <label class="submit__label" for="terms">Acepto <a href="/faqs">Términos y Condiciones</a></label>
+            </div>
+
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

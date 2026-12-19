@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: product.name, styles: ['styles/stylesUser', 'shop/item'] }) %>
+<body>
+    <%- include('../partials/header') %>
+    <main class="container">
+        <section class="container">
+            <article class="card-item">
+                <picture class="card-item__cover">
+                    <img class="card-item__img--front" src="<%= product.image_front %>" alt="<%= product.name %>">
+                    <img class="card-item__img--back" src="<%= product.image_back %>" alt="<%= product.name %> en su caja">
+                </picture>
+                <div class="card-item__content">
+                    <p class="card-item__license"><%= product.license %></p>
+                    <h3 class="card-item__name"><%= product.name %></h3>
+                    <p class="card-item__description"><%= product.description %></p>
+                    <p class="card-item__price"><%- include('../partials/price', { product }) %></p>
+                    <% if (product.stock) { %>
+                    <form class="card-item__quantity" action="/shop/item/<%= product.id %>/add" method="post" data-quantity>
+                        <input class="card-item__input" type="text" inputmode="numeric" name="quantity" value="1" data-min="1" data-max="<%= product.stock %>" aria-label="Cantidad">
+                        <div class="card-item__quantitybtn">
+                            <button type="button" class="card-item__quantity--more" data-step="1" aria-label="Sumar uno">+</button>
+                            <button type="button" class="card-item__quantity--less" data-step="-1" aria-label="Restar uno">-</button>
+                        </div>
+                        <button type="submit" class="card-item__addcart">Agregar al Carrito</button>
+                    </form>
+                    <% } else { %>
+                    <p class="card-item__nostock">SIN STOCK</p>
+                    <% } %>
+                    <p class="card-item__promo">
+                        <a href="/faqs">Ver métodos de pago</a>
+                        <% if (product.fees) { %>- <%= product.fees %> CUOTAS SIN INTERÉS<% } %>
+                    </p>
+                </div>
+            </article>
+        </section>
+        <% if (related.length) { %>
+        <%- include('../partials/slider', { title: 'PRODUCTOS RELACIONADOS', products: related, block: 'item' }) %>
+        <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.7.1/dist/glide.min.js"></script>
+    <script src="/js/glide.js"></script>
+    <script src="/js/quantity.js"></script>
+</body>
+</html>

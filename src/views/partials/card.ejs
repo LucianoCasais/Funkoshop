@@ -1,0 +1,22 @@
+<%# block: prefijo de las clases CSS ("card-item" o "item") %>
+<article class="<%= block %>">
+    <a href="/shop/item/<%= product.id %>" class="<%= block %>__link">
+        <picture class="<%= block %>__cover">
+            <% if (product.discount) { %>
+            <span class="<%= block %>__tag"><%= product.discount %>% OFF</span>
+            <% } else if (product.is_new) { %>
+            <span class="<%= block %>__tag">Nuevo</span>
+            <% } %>
+            <img class="<%= block %>__img--front" src="<%= product.image_front %>" alt="<%= product.name %>">
+            <img class="<%= block %>__img--back" src="<%= product.image_back %>" alt="<%= product.name %> en su caja">
+        </picture>
+        <div class="<%= block %>__content">
+            <p class="<%= block %>__license"><%= product.license %></p>
+            <h4 class="<%= block %>__name"><%= product.name %></h4>
+            <p class="<%= block %>__price"><%- include('price', { product }) %></p>
+            <% if (product.fees) { %>
+            <p class="<%= block %>__promo"><%= product.fees %> CUOTAS SIN INTERÉS</p>
+            <% } %>
+        </div>
+    </a>
+</article>

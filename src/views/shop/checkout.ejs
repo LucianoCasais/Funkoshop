@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Pedido confirmado', styles: ['styles/stylesUser'] }) %>
+<body>
+    <%- include('../partials/header') %>
+    <main class="message container">
+        <h2 class="message__title">¡Gracias por tu compra!</h2>
+        <p>Registramos tu pedido N.º <%= order.id %> por $ <%= formatPrice(order.total) %>.</p>
+        <p>Esta tienda es de demostración: no se realizó ningún cobro.</p>
+        <a href="/shop" class="message__link">SEGUIR COMPRANDO</a>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Editar producto', styles: ['styles/stylesAdmin', 'admin/edit'] }) %>
+<body>
+    <%- include('../partials/headerAdmin') %>
+    <main class="container">
+        <form class="form" action="/admin/edit/<%= product.id %>?_method=PUT" method="post" enctype="multipart/form-data">
+            <h2 class="form__title">EDITAR ITEM</h2>
+            <div class="form__content">
+                <%- include('fields') %>
+                <div class="form__images">
+                    <div class="edit__img">
+                        <img src="<%= product.image_front %>" alt="Imagen actual del frente">
+                        <p class="edit__img-text">Frente</p>
+                    </div>
+                    <div class="edit__img">
+                        <img src="<%= product.image_back %>" alt="Imagen actual del dorso">
+                        <p class="edit__img-text">Dorso</p>
+                    </div>
+                </div>
+
+                <div class="form__buttons">
+                    <input class="form__add form__btn" type="submit" value="Modificar Producto">
+                </div>
+            </div>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

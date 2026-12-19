@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Crear producto', styles: ['styles/stylesAdmin', 'admin/create'] }) %>
+<body>
+    <%- include('../partials/headerAdmin') %>
+    <main class="container">
+        <form class="form" action="/admin/create" method="post" enctype="multipart/form-data">
+            <h2 class="form__title">CREAR NUEVO ITEM</h2>
+            <div class="form__content">
+                <%- include('fields') %>
+                <div class="form__buttons">
+                    <input class="form__add form__btn" type="submit" value="Agregar Producto">
+                    <input class="form__reset form__btn" type="reset" value="Limpiar">
+                </div>
+            </div>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

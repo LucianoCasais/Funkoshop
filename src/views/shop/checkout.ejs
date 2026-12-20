@@ -1,13 +1,88 @@
 <!DOCTYPE html>
 <html lang="es">
-<%- include('../partials/head', { title: 'Pedido confirmado', styles: ['styles/stylesUser'] }) %>
+<%- include('../partials/head', { title: 'Finalizar compra', styles: ['styles/stylesUser', 'shop/checkout'] }) %>
 <body>
     <%- include('../partials/header') %>
-    <main class="message container">
-        <h2 class="message__title">¡Gracias por tu compra!</h2>
-        <p>Registramos tu pedido N.º <%= order.id %> por $ <%= formatPrice(order.total) %>.</p>
-        <p>Esta tienda es de demostración: no se realizó ningún cobro.</p>
-        <a href="/shop" class="message__link">SEGUIR COMPRANDO</a>
+    <main class="container">
+        <form class="checkout" action="/shop/checkout" method="post">
+            <input type="hidden" name="total" value="<%= cart.total %>">
+            <div class="checkout__data">
+                <h2 class="checkout__title">FINALIZAR COMPRA</h2>
+                <%- include('../partials/errors', { errors }) %>
+                <% if (!user) { %>
+                <p class="checkout__login">¿Tenés cuenta? <a href="/admin/login?next=checkout">Ingresá</a> para ver después tus pedidos en "Mis compras". También podés comprar sin cuenta.</p>
+                <% } %>
+
+                <fieldset class="checkout__group">
+                    <legend class="checkout__legend">Datos de contacto</legend>
+                    <div class="checkout__field">
+                        <label for="name">Nombre</label>
+                        <input type="text" name="name" id="name" value="<%= values.name %>" maxlength="<%= maxLength %>" autocomplete="given-name" required>
+                    </div>
+                    <div class="checkout__field">
+                        <label for="surname">Apellido</label>
+                        <input type="text" name="surname" id="surname" value="<%= values.surname %>" maxlength="<%= maxLength %>" autocomplete="family-name" required>
+                    </div>
+                    <div class="checkout__field">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" value="<%= values.email %>" maxlength="<%= maxLength %>" autocomplete="email" required>
+                    </div>
+                    <div class="checkout__field">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" name="phone" id="phone" value="<%= values.phone %>" maxlength="25" autocomplete="tel" placeholder="11 2345-6789" required>
+                    </div>
+                </fieldset>
+
+                <fieldset class="checkout__group">
+                    <legend class="checkout__legend">Entrega</legend>
+                    <div class="checkout__field checkout__field--wide">
+                        <label for="address">Dirección</label>
+                        <input type="text" name="address" id="address" value="<%= values.address %>" maxlength="<%= maxLength %>" autocomplete="street-address" placeholder="Calle, número, piso y departamento" required>
+                    </div>
+                    <div class="checkout__field">
+                        <label for="city">Ciudad</label>
+                        <input type="text" name="city" id="city" value="<%= values.city %>" maxlength="<%= maxLength %>" autocomplete="address-level2" required>
+                    </div>
+                    <div class="checkout__field">
+                        <label for="postal_code">Código postal</label>
+                        <input type="text" name="postal_code" id="postal_code" value="<%= values.postal_code %>" maxlength="8" autocomplete="postal-code" placeholder="1406" required>
+                    </div>
+                    <div class="checkout__field checkout__field--wide">
+                        <label for="province">Provincia</label>
+                        <select name="province" id="province" autocomplete="address-level1" required>
+                            <option value="" disabled selected hidden>Seleccionar</option>
+                            <% provinces.forEach((province) => { %>
+                            <option value="<%= province %>" <%= province === values.province ? 'selected' : '' %>><%= province %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="checkout__field checkout__field--wide">
+                        <label for="notes">Indicaciones para la entrega (opcional)</label>
+                        <textarea name="notes" id="notes" rows="3" maxlength="<%= maxNotes %>" placeholder="Por ejemplo, el horario en que hay alguien"><%= values.notes %></textarea>
+                    </div>
+                </fieldset>
+            </div>
+
+            <aside class="summary">
+                <h3 class="summary__title">TU PEDIDO</h3>
+                <ul class="summary__items">
+                    <% cart.lines.forEach(({ product, quantity, total }) => { %>
+                    <li class="summary__item">
+                        <img src="<%= product.image_front %>" alt="">
+                        <p class="summary__name"><%= quantity %> × <%= product.name %></p>
+                        <p class="summary__price">$ <%= formatPrice(total) %></p>
+                    </li>
+                    <% }) %>
+                </ul>
+                <div class="summary__total">
+                    <p>TOTAL</p>
+                    <p>$ <%= formatPrice(cart.total) %></p>
+                </div>
+                <button class="summary__confirm">CONFIRMAR PEDIDO</button>
+                <p class="summary__note">Esta tienda es de demostración: no se realiza ningún cobro.</p>
+                <a class="summary__back" href="/shop/cart">Volver al carrito</a>
+            </aside>
+        </form>
     </main>
     <%- include('../partials/footer') %>
 </body>

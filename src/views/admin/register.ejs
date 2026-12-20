@@ -5,6 +5,7 @@
     <%- include('../partials/headerAdmin') %>
     <main class="container">
         <form class="form" action="/admin/register" method="post">
+            <% if (next) { %><input type="hidden" name="next" value="<%= next %>"><% } %>
             <h2 class="form__title">CREA TU CUENTA</h2>
             <p class="form__text">Completa el formulario para ser parte del mundo de los Funkos</p>
             <%- include('../partials/errors', { errors }) %>

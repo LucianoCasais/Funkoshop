@@ -24,11 +24,13 @@
                 <a href="/contact" class="nav__link">CONTACTO</a>
             </li>
             <% if (user) { %>
-            <% if (user.is_admin) { %>
             <li class="nav__item">
+                <% if (user.is_admin) { %>
                 <a href="/admin" class="nav__link">ADMIN</a>
+                <% } else { %>
+                <a href="/shop/orders" class="nav__link">MIS COMPRAS</a>
+                <% } %>
             </li>
-            <% } %>
             <li class="nav__item">
                 <a href="/admin/logout" class="nav__link">SALIR</a>
             </li>

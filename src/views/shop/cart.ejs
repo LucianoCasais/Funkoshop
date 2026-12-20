@@ -52,8 +52,7 @@
             <h2 class="cart__title">RESUMEN</h2>
         </div>
         <section class="resume__container">
-            <form action="/shop/cart" method="post">
-                <input type="hidden" name="total" value="<%= cart.total %>">
+            <div>
                 <div class="cart__resume">
                     <div class="resume__rows">
                         <div class="resume__row">
@@ -77,8 +76,8 @@
                         <p>$ <%= formatPrice(cart.total) %></p>
                     </div>
                 </div>
-                <button class="cart__pay">IR A PAGAR</button>
-            </form>
+                <a href="/shop/checkout" class="cart__pay">IR A PAGAR</a>
+            </div>
         </section>
         <% } %>
     </main>

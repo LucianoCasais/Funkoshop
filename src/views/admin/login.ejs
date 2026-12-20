@@ -5,6 +5,7 @@
     <%- include('../partials/headerAdmin') %>
     <main class="container">
         <form class="form" action="/admin/login" method="post">
+            <% if (next) { %><input type="hidden" name="next" value="<%= next %>"><% } %>
             <h2 class="form__title">INGRESAR A MI CUENTA</h2>
             <%- include('../partials/errors', { errors: error ? [error] : [] }) %>
             <div class="form__login">
@@ -22,7 +23,7 @@
                 <input class="submit__input-checkbox" type="checkbox" name="remember" id="remember" value="recordarme">
                 <label class="submit__label" for="remember">Recordarme</label>
             </div>
-            <a class="form__link" href="/admin/register">No tengo cuenta: registrarme</a>
+            <a class="form__link" href="/admin/register<%= next ? `?next=${next}` : '' %>">No tengo cuenta: registrarme</a>
         </form>
     </main>
     <%- include('../partials/footer') %>

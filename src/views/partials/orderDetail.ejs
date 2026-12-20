@@ -1,0 +1,51 @@
+<div class="order__header">
+    <h2 class="orders__title">PEDIDO N.º <%= order.id %></h2>
+    <span class="status status--<%= order.status %>"><%= statuses[order.status] %></span>
+</div>
+<p class="order__date"><%= formatDate(order.created_at) %></p>
+
+<ul class="order__items">
+    <% order.items.forEach((item) => { %>
+    <li class="order__item">
+        <% if (item.image_front) { %>
+        <a href="/shop/item/<%= item.product_id %>"><img src="<%= item.image_front %>" alt="<%= item.name %>"></a>
+        <% } else { %>
+        <span class="order__noimage"></span>
+        <% } %>
+        <div class="order__product">
+            <h4><%= item.name %></h4>
+            <p><%= item.quantity %> × $ <%= formatPrice(item.price) %></p>
+        </div>
+        <p class="order__subtotal">$ <%= formatPrice(item.price * item.quantity) %></p>
+    </li>
+    <% }) %>
+</ul>
+<div class="order__total">
+    <p>TOTAL</p>
+    <p>$ <%= formatPrice(order.total) %></p>
+</div>
+
+<% if (order.name) { %>
+<div class="order__customer">
+    <section>
+        <h3>Contacto</h3>
+        <p><%= order.name %> <%= order.surname %></p>
+        <p><%= order.email %></p>
+        <p><%= order.phone %></p>
+    </section>
+    <section>
+        <h3>Entrega</h3>
+        <p><%= order.address %></p>
+        <p><%= order.city %> (<%= order.postal_code %>)</p>
+        <p><%= order.province %></p>
+    </section>
+    <% if (order.notes) { %>
+    <section>
+        <h3>Indicaciones</h3>
+        <p class="order__notes"><%= order.notes %></p>
+    </section>
+    <% } %>
+</div>
+<% } else { %>
+<p class="orders__empty">Este pedido es anterior a que la tienda pidiera los datos del comprador.</p>
+<% } %>

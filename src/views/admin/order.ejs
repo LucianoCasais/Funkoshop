@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: `Pedido N.º ${order.id}`, styles: ['styles/stylesAdmin', 'orders'] }) %>
+<body>
+    <%- include('../partials/headerAdmin') %>
+    <main class="orders__page container">
+        <a class="orders__back" href="/admin/orders">← Pedidos</a>
+        <%- include('../partials/orderDetail') %>
+
+        <% if (order.status === cancelled) { %>
+        <p class="orders__empty">Pedido cancelado: los productos volvieron al stock.</p>
+        <% } else { %>
+        <div class="order__actions">
+            <form action="/admin/orders/<%= order.id %>?_method=PUT" method="post">
+                <label for="status">Estado:</label>
+                <select name="status" id="status">
+                    <% Object.entries(statuses).filter(([value]) => value !== cancelled).forEach(([value, label]) => { %>
+                    <option value="<%= value %>" <%= value === order.status ? 'selected' : '' %>><%= label %></option>
+                    <% }) %>
+                </select>
+                <button class="order__save">Guardar</button>
+            </form>
+            <form action="/admin/orders/<%= order.id %>?_method=PUT" method="post" data-confirm="¿Cancelar el pedido N.º <%= order.id %>? Los productos vuelven al stock y no se puede deshacer.">
+                <input type="hidden" name="status" value="<%= cancelled %>">
+                <button class="order__cancel">Cancelar pedido</button>
+            </form>
+        </div>
+        <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

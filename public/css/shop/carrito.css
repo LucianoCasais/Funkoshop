@@ -175,6 +175,8 @@
 }
 
 .cart__pay {
+    display: block;
+    text-align: center;
     font-family: var(--font-inter);
     margin-bottom: var(--spacing-68);
     border: none;

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Pedidos', styles: ['styles/stylesAdmin', 'orders'] }) %>
+<body>
+    <%- include('../partials/headerAdmin') %>
+    <main class="orders__page container">
+        <h2 class="orders__title">PEDIDOS</h2>
+        <nav class="orders__filters" aria-label="Filtrar por estado">
+            <a href="/admin/orders" class="<%= status ? '' : 'is-active' %>">Todos</a>
+            <% Object.entries(statuses).forEach(([value, label]) => { %>
+            <a href="/admin/orders?estado=<%= value %>" class="<%= status === value ? 'is-active' : '' %>"><%= label %></a>
+            <% }) %>
+        </nav>
+        <% if (orders.length) { %>
+        <%- include('../partials/ordersTable', { orders, baseUrl: '/admin/orders', showCustomer: true }) %>
+        <% } else { %>
+        <p class="orders__empty">No hay pedidos para mostrar.</p>
+        <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

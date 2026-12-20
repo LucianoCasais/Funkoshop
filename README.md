@@ -22,9 +22,12 @@ editar el `.env` después de creada la cuenta no la modifica.
 | `/` | Portada con colecciones y últimos lanzamientos |
 | `/shop` | Catálogo con búsqueda, filtros, orden y paginación |
 | `/shop/item/:id` | Detalle del producto |
-| `/shop/cart` | Carrito y confirmación del pedido (no cobra de verdad) |
+| `/shop/cart` | Carrito |
+| `/shop/checkout` | Datos del comprador y confirmación del pedido, con o sin cuenta (no cobra de verdad) |
+| `/shop/orders` | "Mis compras": los pedidos de quien inició sesión |
 | `/admin/login`, `/admin/register` | Ingreso y registro |
 | `/admin` | Alta, edición y baja de productos (solo administradores) |
+| `/admin/orders` | Pedidos: datos del comprador, cambio de estado y cancelación, que devuelve el stock (solo administradores) |
 | `/contact`, `/about`, `/faqs` | En construcción |
 
 ## Estructura
@@ -33,7 +36,7 @@ editar el `.env` después de creada la cuenta no la modifica.
 - `src/routes`: qué URL llama a qué controlador.
 - `src/controllers`: la lógica de cada página.
 - `src/models`: consultas a la base (productos, usuarios, pedidos) y el carrito, que vive en la sesión.
-- `src/middlewares`: sesión, control de administrador y subida de imágenes.
+- `src/middlewares`: sesión, control de acceso y subida de imágenes.
 - `src/views`: plantillas EJS. Lo que se repite está en `partials`.
-- `src/database.js` y `src/seed.js`: tablas y datos iniciales.
+- `src/database.js` y `src/seed.js`: tablas y datos iniciales. Los cambios en las tablas se agregan al final de `migrations` y se aplican solos al iniciar.
 - `public`: CSS, imágenes y JavaScript del navegador.

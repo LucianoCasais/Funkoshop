@@ -96,13 +96,32 @@ const seed = () => {
     }));
 };
 
-/* user_version vale 0 en una base recién creada: así los datos de ejemplo se cargan una sola vez */
-if (db.prepare('PRAGMA user_version').get().user_version === 0) {
-    transaction(() => {
+const addOrderDetails = `
+    ALTER TABLE orders ADD COLUMN status TEXT NOT NULL DEFAULT 'pendiente';
+    ALTER TABLE orders ADD COLUMN name TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN surname TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN email TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN phone TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN address TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN city TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN province TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN postal_code TEXT NOT NULL DEFAULT '';
+    ALTER TABLE orders ADD COLUMN notes TEXT NOT NULL DEFAULT '';
+`;
+
+/* Cambios de la base, en orden. user_version guarda cuántos se aplicaron: los nuevos se agregan siempre al final */
+const migrations = [
+    () => {
         db.exec(schema);
         seed();
-        db.exec('PRAGMA user_version = 1');
-    });
-}
+    },
+    () => db.exec(addOrderDetails)
+];
+
+const applied = db.prepare('PRAGMA user_version').get().user_version;
+migrations.slice(applied).forEach((migrate, index) => transaction(() => {
+    migrate();
+    db.exec(`PRAGMA user_version = ${applied + index + 1}`);
+}));
 
 module.exports = { db, transaction };

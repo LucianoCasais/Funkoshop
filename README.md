@@ -1,5 +1,7 @@
 # Funkoshop
 
+[![Pruebas](https://github.com/LucianoCasais/Funkoshop/actions/workflows/tests.yml/badge.svg)](https://github.com/LucianoCasais/Funkoshop/actions/workflows/tests.yml)
+
 Tienda de Funkos hecha con Node.js, Express, EJS y SQLite.
 
 ## Cómo levantarla
@@ -14,6 +16,11 @@ Necesitás Node.js 22.13 o superior (incluye SQLite: no hay que instalar ninguna
 La primera vez se crea `data/funkoshop.db` con 13 productos de ejemplo y la cuenta de administrador del `.env`.
 Para empezar de cero, detené el servidor y borrá ese archivo. También es la forma de cambiar la contraseña del administrador:
 editar el `.env` después de creada la cuenta no la modifica.
+
+## Pruebas
+
+`npm test` levanta la tienda con una base en memoria y prueba compras, cuentas, permisos, pedidos y administración.
+No toca tus datos ni tus fotos. GitHub las corre solo en cada cambio, con Node 22, 24 y 26.
 
 ## Páginas
 
@@ -40,3 +47,4 @@ editar el `.env` después de creada la cuenta no la modifica.
 - `src/views`: plantillas EJS. Lo que se repite está en `partials`.
 - `src/database.js` y `src/seed.js`: tablas y datos iniciales. Los cambios en las tablas se agregan al final de `migrations` y se aplican solos al iniciar.
 - `public`: CSS, imágenes y JavaScript del navegador.
+- `test`: pruebas automáticas. `helpers.js` tiene lo que comparten.

@@ -4,4 +4,6 @@ const text = (value) => (typeof value === 'string' ? value.trim() : '');
 /* Entero positivo o cero; null si no lo es */
 const integer = (value) => (/^\d{1,9}$/.test(text(value)) ? Number(value) : null);
 
-module.exports = { text, integer };
+const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+module.exports = { text, integer, isEmail };

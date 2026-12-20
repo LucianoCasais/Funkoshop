@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('../partials/head', { title: 'Mis compras', styles: ['styles/stylesUser', 'orders'] }) %>
+<body>
+    <%- include('../partials/header') %>
+    <main class="orders__page container">
+        <h2 class="orders__title">MIS COMPRAS</h2>
+        <% if (orders.length) { %>
+        <%- include('../partials/ordersTable', { orders, baseUrl: '/shop/orders', showCustomer: false }) %>
+        <% } else { %>
+        <p class="orders__empty">Todavía no hiciste ninguna compra. <a href="/shop">Ir a la tienda</a></p>
+        <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

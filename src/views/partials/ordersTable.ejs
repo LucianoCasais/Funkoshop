@@ -1,0 +1,25 @@
+<%# baseUrl: dónde está el detalle. showCustomer: agrega la columna con el comprador %>
+<table class="orders">
+    <thead>
+        <tr>
+            <th>Pedido</th>
+            <th>Fecha</th>
+            <% if (showCustomer) { %><th>Cliente</th><% } %>
+            <th>Productos</th>
+            <th>Total</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% orders.forEach((order) => { %>
+        <tr>
+            <td data-label="Pedido"><a class="orders__link" href="<%= baseUrl %>/<%= order.id %>">N.º <%= order.id %></a></td>
+            <td data-label="Fecha"><%= formatDate(order.created_at) %></td>
+            <% if (showCustomer) { %><td data-label="Cliente"><%= `${order.name} ${order.surname}`.trim() || 'Sin datos' %></td><% } %>
+            <td data-label="Productos"><%= order.units %></td>
+            <td data-label="Total">$ <%= formatPrice(order.total) %></td>
+            <td data-label="Estado"><span class="status status--<%= order.status %>"><%= statuses[order.status] %></span></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>

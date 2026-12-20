@@ -86,8 +86,18 @@ img {
     margin: 0 auto;
 }
 
+/* ERRORES DE FORMULARIO */
+.form__errors {
+    padding: var(--spacing-16);
+    border-left: 5px solid var(--primary-solid);
+    background-color: var(--light-bg-solid);
+    font-size: var(--font-small);
+    line-height: 1.6;
+}
+
 /* MENÚ: el botón solo aparece en celulares */
 header .nav__menu {
+    flex-shrink: 0; /* Si falta lugar se achica el logo, no los enlaces */
     margin-left: auto;
 }
 header .nav__cart {
@@ -106,6 +116,17 @@ header .nav__cart {
     .footer .container {
         padding-left: 2rem;
         padding-right: 2rem;
+    }
+}
+
+/* TABLETS: enlaces más juntos para que entren todos con la sesión iniciada */
+@media (min-width: 769px) and (max-width: 991px) {
+    header .nav__menu {
+        gap: var(--spacing-8);
+    }
+    header .nav__link {
+        padding-left: var(--spacing-12);
+        padding-right: var(--spacing-12);
     }
 }
 

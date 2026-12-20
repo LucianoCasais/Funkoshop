@@ -2,6 +2,8 @@ const Product = require('./product.model');
 
 /* El carrito vive en la sesión como { idDeProducto: cantidad } */
 const Cart = {
+    CHANGED: 'Actualizamos tu carrito porque cambió el stock o el precio de algún producto. Revisalo antes de continuar.',
+
     /* Arma el carrito con los datos actuales. Si algo se borró o no alcanza el stock, lo corrige y avisa con "adjusted" */
     get: (session) => {
         const saved = session.cart || {};

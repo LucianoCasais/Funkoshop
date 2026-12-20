@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
 
-const UPLOADS_DIR = path.join(__dirname, '../../public/img/uploads');
+const UPLOADS_DIR = process.env.UPLOADS_DIR || path.join(__dirname, '../../public/img/uploads');
 const UPLOADS_URL = '/img/uploads/';
 const EXTENSIONS = { 'image/webp': '.webp', 'image/png': '.png', 'image/jpeg': '.jpg' };
 
@@ -37,4 +37,4 @@ const deleteImage = (url) => {
     if (url.startsWith(UPLOADS_URL)) fs.rmSync(path.join(UPLOADS_DIR, path.basename(url)), { force: true });
 };
 
-module.exports = { uploadImages, saveImage, deleteImage };
+module.exports = { UPLOADS_DIR, UPLOADS_URL, uploadImages, saveImage, deleteImage };
